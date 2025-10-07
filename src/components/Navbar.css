@@ -63,9 +63,12 @@
   flex-direction: column;
   cursor: pointer;
   gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 8px;
 }
 
-.hamburger span {
+.hamburger span:not(.hamburger-close) {
   width: 25px;
   height: 3px;
   background-color: white;
@@ -81,6 +84,18 @@
   
   .hamburger {
     display: flex;
+    position: relative;
+    z-index: 1002; /* above .nav-menu (999) */
+  }
+
+  .hamburger-close {
+    color: white;
+    font-size: 24px;
+    line-height: 1;
+    width: auto;
+    height: auto;
+    background: transparent;
+    display: block;
   }
 
   .nav-menu {
@@ -104,5 +119,17 @@
   .nav-link {
     margin: 1rem 0;
     font-size: 1.2rem;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
   }
 }

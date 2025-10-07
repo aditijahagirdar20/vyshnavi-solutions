@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './Navbar.css'
 
@@ -11,6 +11,23 @@ const Navbar = () => {
   }
 
   const isActive = (path) => location.pathname === path
+
+  // Close menu when route changes
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [location.pathname])
+
+  // Lock body scroll when menu is open on mobile, restore on close
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
 
   return (
     <nav className="navbar">
@@ -37,34 +54,45 @@ const Navbar = () => {
           </Link>
           
           <div className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-            <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>
+            <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Home
             </Link>
-            <Link to="/about" className={`nav-link ${isActive('/about') ? 'active' : ''}`}>
+            <Link to="/about" className={`nav-link ${isActive('/about') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               About Us
             </Link>
-            <Link to="/services" className={`nav-link ${isActive('/services') ? 'active' : ''}`}>
+            <Link to="/services" className={`nav-link ${isActive('/services') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Services
             </Link>
-            <Link to="/courses" className={`nav-link ${isActive('/courses') ? 'active' : ''}`}>
+            <Link to="/courses" className={`nav-link ${isActive('/courses') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Courses
             </Link>
-            <Link to="/clients" className={`nav-link ${isActive('/clients') ? 'active' : ''}`}>
+            <Link to="/clients" className={`nav-link ${isActive('/clients') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Clients
             </Link>
-            <Link to="/gallery" className={`nav-link ${isActive('/gallery') ? 'active' : ''}`}>
+            <Link to="/gallery" className={`nav-link ${isActive('/gallery') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Gallery
             </Link>
-            <Link to="/contact" className={`nav-link ${isActive('/contact') ? 'active' : ''}`}>
+            <Link to="/contact" className={`nav-link ${isActive('/contact') ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}>
               Contact
             </Link>
           </div>
           
-          <div className="hamburger" onClick={toggleMenu}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+          <button
+            type="button"
+            className="hamburger"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            onClick={toggleMenu}
+          >
+            {isMenuOpen ? (
+              <span className="hamburger-close">✕</span>
+            ) : (
+              <>
+                <span></span>
+                <span></span>
+                <span></span>
+              </>
+            )}
+          </button>
         </div>
       </div>
     </nav>

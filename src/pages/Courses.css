@@ -630,7 +630,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  z-index: 1000;
+  z-index: 2000;
   padding: 120px 20px 40px 20px;
   animation: fadeIn 0.3s ease-out;
   overflow-y: auto;
@@ -651,6 +651,9 @@
   animation: slideUp 0.4s ease-out;
   border: 1px solid #e5e7eb;
   position: relative;
+  max-height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
 }
 
 @keyframes slideUp {
@@ -717,6 +720,7 @@
   padding: 2rem;
   background: white;
   border-radius: 0 0 16px 16px;
+  overflow-y: auto;
 }
 
 /* Form Styles */
@@ -961,6 +965,31 @@
 .btn-submit:hover {
   background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
   box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.35);
+}
+
+.btn-submit.loading,
+.btn-submit:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.btn-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Success Message - COMPLETE */
@@ -1220,11 +1249,12 @@
   /* Modal Responsive */
   .modal-overlay {
     padding: 10px;
+    align-items: center;
   }
   
   .modal-content {
     max-width: 100%;
-    max-height: 98vh;
+    max-height: calc(100vh - 20px);
     margin: 0;
   }
   

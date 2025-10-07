@@ -24,6 +24,7 @@ const Courses = () => {
     additionalInfo: ''
   })
   const [showSuccess, setShowSuccess] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const standardRolesAndResponsibilities = `ROLES AND RESPONSIBILITIES OF STUDENT
 
@@ -544,7 +545,8 @@ const Courses = () => {
 
   const handleSubmit = async (e) => {
   e.preventDefault()
-  
+  if (isSubmitting) return
+  setIsSubmitting(true)
   try {
     const response = await fetch('http://localhost:5000/api/registration/submit', {
       method: 'POST',
@@ -553,14 +555,13 @@ const Courses = () => {
       },
       body: JSON.stringify(formData)
     })
-    
     const result = await response.json()
-    
     if (result.success) {
       setShowSuccess(true)
       setTimeout(() => {
         setShowModal(false)
         setShowSuccess(false)
+        setIsSubmitting(false)
         setFormData({
           firstName: '',
           lastName: '',
@@ -577,10 +578,12 @@ const Courses = () => {
       }, 3000)
     } else {
       alert('Registration failed: ' + result.message)
+      setIsSubmitting(false)
     }
   } catch (error) {
     console.error('Error:', error)
     alert('Registration failed. Please try again.')
+    setIsSubmitting(false)
   }
 }
   const closeModal = () => {
@@ -961,8 +964,12 @@ const Courses = () => {
                       <button type="button" className="btn-cancel" onClick={closeModal}>
                         Cancel
                       </button>
-                      <button type="submit" className="btn-submit">
-                        Submit Registration
+                      <button type="submit" className={`btn-submit ${isSubmitting ? 'loading' : ''}`} disabled={isSubmitting}>
+                        {isSubmitting ? (
+                          <span className="btn-loader"><span className="spinner"></span> Submitting...</span>
+                        ) : (
+                          'Submit Registration'
+                        )}
                       </button>
                     </div>
                   </form>

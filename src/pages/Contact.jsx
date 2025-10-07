@@ -2,6 +2,20 @@ import { useState } from 'react'
 import './Contact.css'
 
 const Contact = () => {
+  const handleEmailClick = (e) => {
+    // Try default mail client first
+    const subject = encodeURIComponent('Enquiry from Vyshnavi website')
+    const body = encodeURIComponent('Hello, I would like to know more about your services/courses.')
+    const mailto = `mailto:enqvis25@gmail.com?subject=${subject}&body=${body}`
+    window.location.href = mailto
+    // Fallback to Gmail compose if no mail client is configured
+    setTimeout(() => {
+      if (document.visibilityState === 'visible') {
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&to=enqvis25@gmail.com&su=${subject}&body=${body}`
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer')
+      }
+    }, 800)
+  }
   const contactInfo = [
     {
       icon: "📍",
@@ -12,7 +26,7 @@ const Contact = () => {
     {
       icon: "📞",
       title: "Call Us",
-      details: ["+91-9008027308", "0821- 4268492"],
+      details: ["+91-9008027308","+91-9008027300", "0821- 4268492"],
       color: "#059669"
     },
     {
@@ -24,7 +38,7 @@ const Contact = () => {
     {
       icon: "🕒",
       title: "Working Hours",
-      details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 2:00 PM", "Sun: Closed"],
+      details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 6:00 PM", "Sun: Closed"],
       color: "#dc2626"
     }
   ]
@@ -131,8 +145,8 @@ const Contact = () => {
             <h2>Ready to Get Started?</h2>
             <p>Contact us today for personalized IT solutions</p>
             <div className="quick-contact-buttons">
-              <a href="0821-4268492" className="btn btn-large">📞 Call Now</a>
-              <a href="mailto:info@vyshnaviinfotech.com" className="btn btn-secondary btn-large">✉️ Email Us</a>
+              <a href="tel:+919008027308" className="btn btn-large">📞 Call Now</a>
+              <a href="mailto:enqvis25@gmail.com" onClick={handleEmailClick} className="btn btn-secondary btn-large" target="_self" rel="noopener noreferrer">✉️ Email Us</a>
             </div>
           </div>
         </div>
